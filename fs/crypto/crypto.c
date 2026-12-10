@@ -27,6 +27,7 @@
 #include <crypto/skcipher.h>
 #include "fscrypt_private.h"
 #include <linux/genhd.h>
+#include <linux/namei.h>
 
 static unsigned int num_prealloc_crypto_pages = 32;
 
@@ -302,7 +303,7 @@ int fscrypt_decrypt_pagecache_blocks(struct page *page, unsigned int len,
  * Validate dentries in encrypted directories to make sure we aren't potentially
  * caching stale dentries after a key has been added.
  */
-static int fscrypt_d_revalidate(struct dentry *dentry, unsigned int flags)
+int fscrypt_d_revalidate(struct dentry *dentry, unsigned int flags)
 {
 	struct dentry *dir;
 	int err;
