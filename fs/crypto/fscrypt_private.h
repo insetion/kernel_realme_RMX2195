@@ -596,6 +596,7 @@ struct fscrypt_mode {
 };
 
 extern struct fscrypt_mode fscrypt_modes[];
+extern const struct dentry_operations fscrypt_d_ops;
 
 int fscrypt_prepare_key(struct fscrypt_prepared_key *prep_key,
 			const u8 *raw_key, unsigned int raw_key_size,
