@@ -512,8 +512,8 @@ static struct dentry *f2fs_lookup(struct inode *dir, struct dentry *dentry,
 		goto out;
 	de = __f2fs_find_entry(dir, &fname, &page);
 	f2fs_free_filename(&fname);
-
 	if (!de) {
+
 		if (IS_ERR(page)) {
 			err = PTR_ERR(page);
 			goto out;

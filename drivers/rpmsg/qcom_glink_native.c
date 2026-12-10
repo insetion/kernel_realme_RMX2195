@@ -1153,6 +1153,7 @@ static int qcom_glink_rx_open_ack(struct qcom_glink *glink, unsigned int lcid)
 		return -EINVAL;
 	}
 
+
 	CH_INFO(channel, "\n");
 	complete_all(&channel->open_ack);
 

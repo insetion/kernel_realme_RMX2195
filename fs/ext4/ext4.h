@@ -2413,7 +2413,7 @@ static inline int ext4_fname_setup_filename(struct inode *dir,
 					    struct ext4_filename *fname)
 {
 	struct fscrypt_name name;
-	int err;
+	int err = 0;
 
 	err = fscrypt_setup_filename(dir, iname, lookup, &name);
 	if (err)
@@ -2432,7 +2432,7 @@ static inline int ext4_fname_prepare_lookup(struct inode *dir,
 					    struct ext4_filename *fname)
 {
 	struct fscrypt_name name;
-	int err;
+	int err = 0;
 
 	err = fscrypt_prepare_lookup(dir, dentry, &name);
 	if (err)
@@ -2476,7 +2476,6 @@ static inline int ext4_fname_setup_filename(struct inode *dir,
 #ifdef CONFIG_UNICODE
 	err = ext4_fname_setup_ci_filename(dir, iname, fname);
 #endif
-
 	return err;
 }
 
