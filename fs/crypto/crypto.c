@@ -297,6 +297,7 @@ int fscrypt_decrypt_pagecache_blocks(struct page *page, unsigned int len,
 			return err;
 	}
 	return 0;
+}
 /*
  * Validate dentries in encrypted directories to make sure we aren't potentially
  * caching stale dentries after a key has been added.
